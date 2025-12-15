@@ -1,0 +1,49 @@
+import { z } from "zod";
+
+export const registerSchema = z
+    .object({
+        firstName: z
+            .string()
+            .min(2, "First name must be at least 2 characters"),
+
+        lastName: z
+            .string()
+            .min(2, "Last name must be at least 2 characters"),
+
+        username: z
+            .string()
+            .min(3, "Username must be at least 3 characters"),
+
+        email: z
+            .string()
+            .email("Invalid email address"),
+
+        phone: z
+            .string()
+            .regex(/^01[0-2,5]{1}[0-9]{8}$/, "Invalid Egyptian phone number"),
+
+        password: z
+            .string()
+            .min(8, "Password must be at least 8 characters"),
+
+        rePassword: z
+            .string(),
+    })
+    .refine((data) => data.password === data.rePassword, {
+        message: "Passwords do not match",
+        path: ["rePassword"],
+    });
+
+export const registerDefaultValues: RegisterFormValues = {
+    firstName: "",
+    lastName: "",
+    username: "",
+    email: "",
+    phone: "",
+    password: "",
+    rePassword: "",
+};
+
+
+export type RegisterFormValues = z.infer<typeof registerSchema>;
+
