@@ -1,4 +1,4 @@
-import Cookies from "js-cookie";
+// import Cookies from "js-cookie";
 import { useMutation } from "@tanstack/react-query";
 import { RegisterFormValues } from "../schemas/registerSchema";
 import { loginFormValues } from "../schemas/loginSchema";
@@ -20,11 +20,11 @@ export const useRegisterMutation = () => {
             const token = data?.token;
 
              if (token) {
-                Cookies.set("token", token, {
-                    expires: 7,
-                    path: "/",
-                    sameSite: "lax",
-                });
+                // Cookies.set("token", token, {
+                //     expires: 7,
+                //     path: "/",
+                //     sameSite: "lax",
+                // });
             }
         },
         onError: (error: any) => {
@@ -43,11 +43,11 @@ export const useLoginMutation = () => {
             const token = data?.token;
 
             if (token) {
-                Cookies.set("token", token, {
-                    expires: 7,
-                    path: "/",
-                    sameSite: "lax",
-                });
+                // Cookies.set("token", token, {
+                //     expires: 7,
+                //     path: "/",
+                //     sameSite: "lax",
+                // });
             }
         },
     });

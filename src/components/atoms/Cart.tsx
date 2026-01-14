@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 
-const Cart = ({ subject }) => {
+const Cart = ({ subject }: { subject: any }) => {
   return (
     <div className="relative h-112 w-full rounded overflow-hidden shadow-lg">
       <Link href={`/home/exams`}>

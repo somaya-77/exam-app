@@ -6,8 +6,7 @@ import { useDashboardGetAllExams, useDashboardGetAllQuestions, useDashboardGetAl
 import { GraduationCap } from 'lucide-react'
 import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import axios from 'axios'
+
 import Icon from '@/components/atoms/Icon'
 import Image from 'next/image'
 import Cart from '@/components/atoms/Cart'

@@ -4,7 +4,7 @@ export function middleware(req: NextRequest) {
     const token = req.cookies.get("token")?.value;
     const { pathname } = req.nextUrl;
 
-    const isAuthRoute = pathname.startsWith("/login") ||
+    const isAuthRoute = pathname.startsWith("/") ||
         pathname.startsWith("/register") ||
         pathname.startsWith("/create-password") ||
         pathname.startsWith("/forgot-password") ||
@@ -13,7 +13,7 @@ export function middleware(req: NextRequest) {
     const isHomeRoute = pathname.startsWith("/home");
 
     if (!token && isHomeRoute) {
-        return NextResponse.redirect(new URL("/login", req.url));
+        return NextResponse.redirect(new URL("/", req.url));
     }
 
     if (token && isAuthRoute) {
@@ -25,7 +25,7 @@ export function middleware(req: NextRequest) {
 
 export const config = {
     matcher: [
-        "/login",
+        "/",
         "/register",
         "/otp",
         "/create-password",

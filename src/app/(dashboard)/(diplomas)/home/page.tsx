@@ -2,13 +2,8 @@
 
 import { Header } from '@/components/atoms/Header'
 import { useDashboardGetAllSubjects, useDashboardPostSubjects } from '@/lib/query/DashboardQuery'
-import { GraduationCap } from 'lucide-react'
-import Link from 'next/link'
-import React, { useEffect, useState } from 'react'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import axios from 'axios'
+import { useEffect, useState } from 'react'
 import Icon from '@/components/atoms/Icon'
-import Image from 'next/image'
 import Cart from '@/components/atoms/Cart'
 import { Breadcrumb } from '@/components/atoms/Breadcrumb'
 
