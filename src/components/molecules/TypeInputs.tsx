@@ -4,7 +4,6 @@ import { Controller, useForm } from "react-hook-form";
 import { PhoneInput } from 'react-international-phone';
 import 'react-international-phone/style.css';
 import { Input } from "../atoms/Input";
-import { Data } from "../organism/AuthForm";
 import { Label } from "../ui/label";
 
 const TypeInputs = ({ form, ...props }: any) => {
@@ -49,7 +48,7 @@ const TypeInputs = ({ form, ...props }: any) => {
                         name={props.name}
                         rules={{ required: "Phone number is required" }}
                         render={({ field, fieldState }) => (
-                            <>
+                            <div className="bg-red-200">
                                 <PhoneInput
                                     {...field}
                                     defaultCountry='eg'
@@ -60,7 +59,7 @@ const TypeInputs = ({ form, ...props }: any) => {
                                 {fieldState.error && (
                                     <p className="text-red-500 text-sm">{fieldState.error.message}</p>
                                 )}
-                            </>
+                            </div>
                         )}
                     />
 

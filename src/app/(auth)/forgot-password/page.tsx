@@ -1,11 +1,8 @@
+import ForgotPasswordForm from "./forgot-password-form";
 
 
-const page = () => {
-  return (
-    <div>
-      
-    </div>
-  )
+export default function page () {
+  return (<ForgotPasswordForm />)
 }
 
-export default page
+

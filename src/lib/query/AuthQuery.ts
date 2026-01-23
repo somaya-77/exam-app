@@ -1,8 +1,8 @@
 // import Cookies from "js-cookie";
 import { useMutation } from "@tanstack/react-query";
-import { RegisterFormValues } from "../schemas/registerSchema";
-import { loginFormValues } from "../schemas/loginSchema";
-import { createPasswordFormValues } from "../schemas/createPasswordSchema";
+import { RegisterFormValues } from "../schemas/register.schema";
+import { loginFormValues } from "../schemas/login.schema";
+import { createPasswordFormValues } from "../schemas/create-password.schema";
 import { axiosInstance } from "../axios";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
@@ -58,6 +58,22 @@ export const useCreatePasswordMutation = () => {
     return useMutation({
         mutationFn: async (data: createPasswordFormValues) => {
             const res = await axiosInstance.post(`auth/create-password`, data);
+            return res.data;
+        },
+        onSuccess: (data) => {
+            console.log("Registered successfully:", data);
+        },
+        onError: (error: any) => {
+            console.log("Error during registration:", error.response?.data || error.message);
+        },
+    });
+};
+
+// forgot password mutation
+export const useForgotPasswordMutation = () => {
+    return useMutation({
+        mutationFn: async (data: createPasswordFormValues) => {
+            const res = await axiosInstance.post(`auth/forgot-password`, data);
             return res.data;
         },
         onSuccess: (data) => {

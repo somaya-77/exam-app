@@ -7,9 +7,15 @@ const RePathForm = ({ title }: { title: string }) => {
 
     switch (title) {
         case "login":
-            text = "Don’t have an account? ";
+            text = "Don’t have an account?";
             link = "Create yours";
             path = "/register";
+            break;
+
+              case "create account":
+            text = "Already have an account?";
+            link = "Login";
+            path = "/login";
             break;
 
         default:
@@ -17,12 +23,10 @@ const RePathForm = ({ title }: { title: string }) => {
     }
 
     return (
-        <Link href={path}>
-            <p className="text-sm text-accent flex gap-2">
-                {text}
-                <span className="text-primary">{link}</span>
-            </p>
-        </Link>
+        <p className="text-sm text-accent flex gap-2">
+            <span className="text-gray-500">{text}</span>
+            <Link className="text-blue-600" href={path}>{link}</Link>
+        </p>
     );
 };
 

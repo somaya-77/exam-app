@@ -1,27 +1,24 @@
 'use client';
-import * as React from "react"
-import { Slot } from "@radix-ui/react-slot"
-import { cva, type VariantProps } from "class-variance-authority"
 
-import { cn } from "@/lib/utils"
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
-  "cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 :shrink-0 outline-none w-full",
+  "cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400 :shrink-0 outline-none w-full",
   {
     variants: {
       variant: {
-        default: "bg-primary text-white hover:bg-primary/90",
-        destructive:
-          "bg-light-destructive text-destructive hover:bg-light-destructive/80",
-       dander:
-          "bg-destructive text-white",
-        secondary:
-          "bg-gray hover:bg-gray/80",
+        default: "bg-blue-600 text-white hover:bg-blue-700",
+        destructive: "bg-red-600 text-white hover:bg-red-700",
+        secondary: "bg-gray-200 hover:bg-gray-300 text-gray-800",
+        outline:"bg-blue-50 hover:bg-blue-100 border border-blue-600 text-gray-800",
       },
       size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-3",
-        sm: "h-8 gap-1.5 px-3 has-[>svg]:px-2.5",
-        lg: "h-10 px-6 has-[>svg]:px-4",
+        default: "h-9 px-4 py-2 ",
+        sm: "h-8 gap-1.5 px-3 ",
+        lg: "h-10 px-6 ",
         icon: "size-9",
         "icon-sm": "size-8",
         "icon-lg": "size-10",

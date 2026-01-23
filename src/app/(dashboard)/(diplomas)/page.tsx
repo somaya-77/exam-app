@@ -1,52 +1,16 @@
 'use client'
-
 import { Header } from '@/components/atoms/Header'
-import { useDashboardGetAllSubjects, useDashboardPostSubjects } from '@/lib/query/DashboardQuery'
-import { useEffect, useState } from 'react'
 import Icon from '@/components/atoms/Icon'
 import Cart from '@/components/atoms/Cart'
 import { Breadcrumb } from '@/components/atoms/Breadcrumb'
+import useDiplomasHook from '@/hooks/use-diplomas'
 
-interface Subject {
-  _id: string
-  name: string
-}
-
-const Page = () => {
-  const [page, setPage] = useState(1)
-  const [subjects, setSubjects] = useState<Subject[]>([])
-  const [numberOfPages, setNumberOfPages] = useState(1)
-  const { data, isLoading, isFetching } = useDashboardGetAllSubjects(page);
-
-  const handleNextPage = () => {
-    if (!data) return;
-    const { currentPage, numberOfPages } = data.metadata;
-    if (currentPage < numberOfPages) {
-      setPage(currentPage + 1);
-    }
-  };
-  useEffect(() => {
-    if (data?.subjects) {
-      setSubjects((prev) => [...prev, ...data.subjects])
-      setNumberOfPages(data.metadata.numberOfPages)
-    }
-  }, [data])
-  const addSubjectMutation = useDashboardPostSubjects();
-
-  const loadMore = () => {
-    if (page < numberOfPages) setPage((prev) => prev + 1)
-  }
-
-
-  const handleAddSubject = () => {
-    addSubjectMutation.mutate({ name: "New Subject" });
-  }
-
-
+export default function Page() {
+  const { subjects, loadMore, page, numberOfPages } = useDiplomasHook()
   return (
     <>
 
-      <Breadcrumb items={[{ label: "Home", href: "/home" }]} />
+      {/* <Breadcrumb items={[{ label: "Home", href: "/home" }]} /> */}
       <section className="flex flex-col gap-6 p-5">
 
         <Header title="Diplomas" icon="GraduationCap" />
@@ -80,4 +44,4 @@ const Page = () => {
   );
 };
 
-export default Page;
+

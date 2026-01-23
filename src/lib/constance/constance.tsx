@@ -1,3 +1,6 @@
+import { FocusedIcon, SmartIcon, TailoredIcon } from "../svg";
+import { PlatformData } from "../types/types";
+
 export const registerInputs = [
     { id: 1, label: "First Name", type: "text", name: "firstName", placeholder: "Ahmed" },
     { id: 2, label: "Last Name", type: "text", name: "lastName", placeholder: "Abdullah" },
@@ -13,7 +16,18 @@ export const loginInputs = [
     { id: 2, label: "Password", type: "password", name: "" }
 ];
 
+export const forgotPasswordInputs = [
+    { id: 1, label: "Email", placeholder: "user@example.com", type: "text", name: "" },
+    
+];
+
 export const confirmInputs = [
     { id: 1, label: "New Password", type: "password", name: "password" },
     { id: 2, label: "Confirm New Password", type: "password", name: "rePassword" }
 ]
+
+export const platformData: PlatformData[] = [
+    { id: 1, icon: <TailoredIcon />, title: "Tailored Diplomas", description: "Choose from specialized tracks like Frontend, Backend, and Mobile Development." },
+    { id: 2, icon: <FocusedIcon />, title: "Focused Exams", description: "Access topic-specific tests including HTML, CSS, JavaScript, and more." },
+    { id: 3, icon: <SmartIcon />, title: "Smart Multi-Step Forms", description: "Choose from specialized tracks like Frontend, Backend, and Mobile Development." },
+];

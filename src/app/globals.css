@@ -1,71 +1,20 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* @custom-variant dark (&:is(.dark *)); */
-
-@theme inline {
-  /* --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px); */
-
-  --color-primary: var(--primary);
-  --color-light-primary: var(--light-primary);
-  --color-primary-blur: var(--primary-blur);
-  --color-secondary: var(--secondary);
-  --color-blur: var(--blur);
-  --color-accent: var(--accent);
-  --color-gray-text: var(--gray-text);
-  --color-gray: var(--gray);
-  --color-background: var(--background);
-  --color-destructive: var(--destructive);
-  --color-light-destructive: var(--light-destructive);
-  --color-foreground: var(--foreground);
-}
-
-:root {
-  --primary: #155DFC;
-  --primary-blur: #155DFC80;
-  --light-primary: #DBEAFE;
-  --secondary: #EFF6FF;
-  --blur: #EFF6FFBF;
-  --accent: #6B7280;
-  --gray-text: #9CA3AF;
-  --gray: #E5E7EB;
-  --background: #ffffff;
-  --destructive: #DC2626;
-  --light-destructive: #FEF2F2;
-  --foreground: #1F2937;
-
-  /**/
-
-}
-
-.dark {
-  --primary: #155DFC;
-  --primary-blur: #155DFC80;
-
-  --light-primary: #DBEAFE;
-  --secondary: #EFF6FF;
-  --blur: #EFF6FFBF;
-  --accent: #6B7280;
-  --gray-text: #9CA3AF;
-
-  --gray: #E5E7EB;
-  --background: #ffffff;
-  --destructive: #DC2626;
-  --light-destructive: #FEF2F2;
-  --foreground: #1F2937;
-
-
+@theme {
+  --color-background: white; 
+  
+  --font-inter: var(--font-inter);
+  --font-geist-mono: var(--font-geist-mono);
 }
 
 @layer base {
-  /* * {
-    @apply ;
-  } */
-
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-gray-800;
+    font-family: var(--font-geist-mono);
+  }
+
+  .title {
+ font-family: var(--font-inter);
   }
 }

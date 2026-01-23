@@ -1,13 +1,14 @@
+import { TailoredIcon } from "@/lib/svg";
 import Icon from "./Icon"
 
-const PlatformItem = ({...props}) => {
+const PlatformItem = ({ ...props }) => {
   return (
     <div className="flex gap-4 items-start ">
-      <Icon name={props.icon} className="size-6"/>
+      <div>{props.icon}</div>
 
-      <div className="-mt-[.39rem]">
-        <h3 className="text-primary text-xl">{props.title}</h3>
-        <p className="text-accent">{props.description}</p>
+      <div>
+        <h3 className="text-blue-600 font-semibold text-xl">{props.title}</h3>
+        <p className="text-gray-700 mt-2">{props.description}</p>
       </div>
     </div>
   )
