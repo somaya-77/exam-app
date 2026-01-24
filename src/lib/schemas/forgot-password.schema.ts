@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { registerSchema } from "./register.schema";
 
 export const forgotPasswordSchema = z
     .object({

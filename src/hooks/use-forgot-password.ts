@@ -6,7 +6,7 @@ import { useForgotPasswordMutation } from "@/lib/query/AuthQuery";
 
 import { forgotPasswordDefaultValues, ForgotPasswordFormValues, forgotPasswordSchema } from "@/lib/schemas/forgot-password.schema";
 
-export default function useForgotPasswordHook() {
+export function useForgotPasswordHook() {
     const forgotPasswordMutation = useForgotPasswordMutation();
 
     const form = useForm<ForgotPasswordFormValues>({

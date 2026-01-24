@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import LayoutProvider from "@/lib/providers/LayoutProvider";
+import LayoutProvider from "@/lib/providers/layout-provider";
 
 
 const inter = Inter({

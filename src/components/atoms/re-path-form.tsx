@@ -1,21 +1,28 @@
 import Link from "next/link";
 
-const RePathForm = ({ title }: { title: string }) => {
+export default function RePathForm({ title }: { title: string }) {
     let text = "";
     let link = "";
     let path = "";
 
     switch (title) {
-        case "login":
+        case "Login":
             text = "Don’t have an account?";
             link = "Create yours";
             path = "/register";
             break;
 
-              case "create account":
+        case "Create Account":
             text = "Already have an account?";
             link = "Login";
             path = "/login";
+            break;
+
+        case "Forgot Password":
+        case "Verify OTP":
+            text = "Don't have an account?";
+            link = "Create yours";
+            path = "/register";
             break;
 
         default:
@@ -29,5 +36,3 @@ const RePathForm = ({ title }: { title: string }) => {
         </p>
     );
 };
-
-export default RePathForm;

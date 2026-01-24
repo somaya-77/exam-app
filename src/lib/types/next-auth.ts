@@ -3,6 +3,19 @@ import { JWT } from "next-auth/jwt"
 
 declare module "next-auth" {
 
+    interface Session {
+        accessToken?: string;
+        user: {
+            _id: string;
+            email: string;
+            firstName: string;
+            lastName: string;
+            phone: string;
+            role: string;
+            username: string;
+        };
+    }
+
     interface User {
         token: string;
         user: {
@@ -20,12 +33,6 @@ declare module "next-auth" {
     interface Account { }
     /** The OAuth profile returned from your provider */
     interface Profile { }
-    interface Session {
-        user: {
-            /** The user's postal address. */
-            address: string
-        }
-    }
 }
 
 

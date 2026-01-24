@@ -1,5 +1,8 @@
 'use client';
 
+import { Toaster } from '@/components/ui/sonner';
+import NextAuthProvider from '@/lib/providers/next-auth.provider';
+
 import {
     useQuery,
     useMutation,
@@ -8,12 +11,15 @@ import {
     QueryClientProvider,
 } from '@tanstack/react-query';
 
-const MainLayout = ({children}: {children: React.ReactNode}) => {
+const MainLayout = ({ children }: { children: React.ReactNode }) => {
     const queryClient = new QueryClient()
     return (
-        <QueryClientProvider client={queryClient}>
-            {children}
-        </QueryClientProvider>
+        <NextAuthProvider>
+            <QueryClientProvider client={queryClient}>
+                <Toaster />
+                {children}
+            </QueryClientProvider>
+        </NextAuthProvider>
     )
 }
 

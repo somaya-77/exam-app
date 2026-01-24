@@ -24,11 +24,14 @@ export interface Data {
 }
 
 export interface AuthFormProps<T extends FieldValues> {
-    title: "login" | "create account" | "Create a New Password" | "forgot password";
+    title: "Login" | "Create Account" | "Create a New Password" | "Forgot Password" | "Verify OTP";
     data: Data[];
     titleBtn: string;
     handleSubmit: (e?: React.BaseSyntheticEvent) => void;
     path: string;
     form: UseFormReturn<T>;
     titleLinkPage?: string;
+    description?: string;
+    icon?: boolean;
 }
+

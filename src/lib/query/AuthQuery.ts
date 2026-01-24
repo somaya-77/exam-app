@@ -1,14 +1,19 @@
 // import Cookies from "js-cookie";
+'use client'
+
 import { useMutation } from "@tanstack/react-query";
 import { RegisterFormValues } from "../schemas/register.schema";
 import { loginFormValues } from "../schemas/login.schema";
 import { createPasswordFormValues } from "../schemas/create-password.schema";
 import { axiosInstance } from "../axios";
+import { Toaster } from "@/components/ui/sonner";
+import { useRouter } from "next/navigation";
+// import { toast } from "sonner";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
-
+// const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 // React Query mutation hooks
 export const useRegisterMutation = () => {
+    const router = useRouter();
     return useMutation({
         mutationFn: async (data: RegisterFormValues) => {
             const res = await axiosInstance.post(`auth/signup`, data);
@@ -16,16 +21,7 @@ export const useRegisterMutation = () => {
         },
         onSuccess: (data) => {
             console.log("Registered successfully:", data);
-
-            const token = data?.token;
-
-             if (token) {
-                // Cookies.set("token", token, {
-                //     expires: 7,
-                //     path: "/",
-                //     sameSite: "lax",
-                // });
-            }
+            router.push("/login");
         },
         onError: (error: any) => {
             console.log("Error during registration:", error.response?.data || error.message);

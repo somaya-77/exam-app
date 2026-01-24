@@ -1,11 +1,8 @@
+import OTPForm from "./otp-form";
 
 
-const page = () => {
-  return (
-    <div>
-      
-    </div>
-  )
+export default function Page() {
+  return (<OTPForm />)
 }
 
-export default page
+

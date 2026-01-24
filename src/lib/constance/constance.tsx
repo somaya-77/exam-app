@@ -12,8 +12,8 @@ export const registerInputs = [
 ];
 
 export const loginInputs = [
-    { id: 1, label: "Email", placeholder: "user@example.com", type: "text", name: "" },
-    { id: 2, label: "Password", type: "password", name: "" }
+    { id: 1, label: "Email", placeholder: "user@example.com", type: "text", name: "email" },
+    { id: 2, label: "Password", type: "password", name: "password" }
 ];
 
 export const forgotPasswordInputs = [
@@ -25,6 +25,10 @@ export const confirmInputs = [
     { id: 1, label: "New Password", type: "password", name: "password" },
     { id: 2, label: "Confirm New Password", type: "password", name: "rePassword" }
 ]
+
+export const otpInputs = [
+    { id: 1, label: "OTP Code", placeholder: "Enter 6-digit code", type: "text", name: "otp" },
+];
 
 export const platformData: PlatformData[] = [
     { id: 1, icon: <TailoredIcon />, title: "Tailored Diplomas", description: "Choose from specialized tracks like Frontend, Backend, and Mobile Development." },

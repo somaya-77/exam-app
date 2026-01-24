@@ -1,16 +1,16 @@
-'use client';
-
 import Link from "next/link";
-import { Button } from "../atoms/button";
-import RePathForm from "../atoms/RePathForm";
 import { FieldValues } from "react-hook-form";
-import TypeInputs from "../molecules/TypeInputs";
 import { AuthFormProps } from "@/lib/types/types";
+import TypeInputs from "../molecules/TypeInputs";
+import { Button } from "../atoms/button";
+import RePathForm from "../atoms/re-path-form";
+import { MoveRight } from "lucide-react";
 
-export default function AuthForm<T extends FieldValues>({ title, data, titleBtn, handleSubmit, path, form, titleLinkPage }: AuthFormProps<T>) {
+export default function Fields<T extends FieldValues>({ title, data, titleBtn, handleSubmit, path, form, titleLinkPage, icon }: AuthFormProps<T>) {
+
     return (
-        <form onSubmit={handleSubmit} className="h-screen flex flex-col gap-4 w-2/3 mx-auto justify-center my-16">
-            <h3 className="capitalize title font-bold text-3xl">{title}</h3>
+        <form onSubmit={handleSubmit} >
+
             <div className="flex flex-col gap-6 justify-center items-center w-full">
                 <div className="flex gap-6 w-full">
                     {data
@@ -34,19 +34,17 @@ export default function AuthForm<T extends FieldValues>({ title, data, titleBtn,
                     <Link className="text-blue-600 font-medium -mt-2 mb-4" href={path}>{titleLinkPage}</Link>
                 </div>
             </div>
+
+            {title === "Verify OTP" && <p className="text-sm w-full mb-4 flex items-center justify-center gap-2">
+                <span className="text-gray-500">Didn't receive the code?</span>
+                <Link className="text-blue-600" href={path}>Resend</Link>
+            </p>}
+
             <div className="flex flex-col gap-6 justify-center items-center font-medium">
-                <Button type="submit">{titleBtn}</Button>
+                <Button className="my-6" type="submit">{titleBtn} {icon && <span className="ml-2"><MoveRight /></span>}</Button>
                 <RePathForm title={title} />
             </div>
         </form>
+
     )
 }
-
-
-
-
-
-
-
-
-

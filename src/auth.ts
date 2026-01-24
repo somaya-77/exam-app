@@ -2,8 +2,11 @@ import { NextAuthOptions, User } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { JSON_HEADER } from "./lib/constance/api.constance";
 
-const authOptions: NextAuthOptions = {
-
+export const authOptions: NextAuthOptions = {
+    pages: {
+        signIn: "/login",
+        error: "/login"
+    },
     providers: [
         Credentials({
             name: "Credentials",
@@ -12,7 +15,7 @@ const authOptions: NextAuthOptions = {
                 password: {},
             },
             authorize: async (credentials) => {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}auth/login`, {
+                const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}auth/signin`, {
                     method: "POST",
                     body: JSON.stringify({
                         email: credentials?.email,
@@ -36,5 +39,38 @@ const authOptions: NextAuthOptions = {
             }
 
         })
-    ]
+    ],
+
+    callbacks: {
+        async jwt({ token, user }) {
+            if (user) {
+                token.accessToken = (user as any).token;
+                token.user = (user as any).user;
+            }
+            return token;
+        },
+        async session({ session, token }) {
+            session.accessToken = token.accessToken as string;
+            session.user = token.user as any;
+            return session;
+        },
+    }
 }
+
+
+
+// 'use client';
+// import { useSession } from "next-auth/react";
+
+// export default function Dashboard() {
+//     const { data: session, status } = useSession();
+
+//     if (status === "loading") return <p>Loading...</p>;
+
+//     return (
+//         <div>
+//             <h1>مرحباً، {session?.user?.firstName}</h1>
+//             <p>رقم الهاتف: {session?.user?.phone}</p>
+//         </div>
+//     );
+// }

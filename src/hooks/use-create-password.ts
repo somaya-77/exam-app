@@ -6,7 +6,7 @@ import { useCreatePasswordMutation } from "@/lib/query/AuthQuery";
 import { createPasswordDefaultValues, createPasswordFormValues, createPasswordSchema } from "@/lib/schemas/create-password.schema";
 
 
-export default function useCreatePasswordHook() {
+export function useCreatePasswordHook() {
 
     const createPasswordMutation = useCreatePasswordMutation();
     const form = useForm<createPasswordFormValues>({

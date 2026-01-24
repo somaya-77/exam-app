@@ -1,0 +1,33 @@
+// 'use client';
+
+import Link from "next/link";
+import Fields from "../organism/fields";
+import { FieldValues } from "react-hook-form";
+import { AuthFormProps } from "@/lib/types/types";
+
+export default function AuthForm<T extends FieldValues>({ title, data, titleBtn, handleSubmit, path, form, titleLinkPage, description, icon }: AuthFormProps<T>) {
+
+    return (
+        <div className="h-screen flex flex-col gap-4 w-2/3 m-auto justify-center">
+            <h3 className="title font-bold text-3xl mb-4">{title}</h3>
+
+            {description && <p className="text-gray-500 mb-2">{description}</p>}
+            {title === "Verify OTP" && <div className="flex items-center gap-2 -mt-4">
+                <p>user@example.com.</p>
+                <Link href="/forgot-password" className="text-blue-600 underline">Edit</Link>
+            </div>}
+
+            {/* inputs */}
+            <Fields data={data} path={path} titleLinkPage={titleLinkPage} form={form} icon={icon} titleBtn={titleBtn} handleSubmit={handleSubmit} title={title} />
+        </div>
+    )
+}
+
+
+
+
+
+
+
+
+

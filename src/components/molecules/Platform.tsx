@@ -3,7 +3,7 @@ import { platformData } from "@/lib/constance/constance";
 
 const Platform = () => {
     return (
-        <div className="flex flex-col gap-9">
+        <div className="flex flex-col gap-10">
             {platformData.map((item) => {
                 return (
                     <PlatformItem key={item.id} {...item} />

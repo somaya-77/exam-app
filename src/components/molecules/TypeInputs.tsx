@@ -1,10 +1,9 @@
 
 'use client'
-import { Controller, useForm } from "react-hook-form";
+import { Controller } from "react-hook-form";
+import { PasswordInput, Input, Label } from "@/components";
 import { PhoneInput } from 'react-international-phone';
 import 'react-international-phone/style.css';
-import { Input } from "../atoms/Input";
-import { Label } from "../ui/label";
 
 const TypeInputs = ({ form, ...props }: any) => {
 
@@ -19,10 +18,10 @@ const TypeInputs = ({ form, ...props }: any) => {
                         control={form.control}
                         name={props.name}
                         render={({ field }) => (
-                            <Input {...field} placeholder={props.placeholder} />
+                            <Input {...field} placeholder={props.placeholder} error={!!form.formState.errors[props.name]} />
                         )}
                     />
-
+                    <p className="text-sm text-red-600">{form.formState.errors[props.name]?.message}</p>
                 </div>
             )
         case "password":
@@ -33,10 +32,10 @@ const TypeInputs = ({ form, ...props }: any) => {
                         control={form.control}
                         name={props.name}
                         render={({ field }) => (
-                            <Input {...field} placeholder={props.placeholder} />
+                            <PasswordInput {...field} placeholder={props.placeholder} error={!!form.formState.errors[props.name]} />
                         )}
                     />
-
+                    <p className="text-sm text-red-600">{form.formState.errors[props.name]?.message}</p>
                 </div>
             )
         case "phone":
@@ -46,8 +45,8 @@ const TypeInputs = ({ form, ...props }: any) => {
                     <Controller
                         control={form.control}
                         name={props.name}
-                        rules={{ required: "Phone number is required" }}
-                        render={({ field, fieldState }) => (
+                        // rules={{ required: "Phone number is required" }}
+                        render={({ field }) => (
                             <div className="bg-red-200">
                                 <PhoneInput
                                     {...field}
@@ -56,9 +55,12 @@ const TypeInputs = ({ form, ...props }: any) => {
                                     onBlur={field.onBlur}
                                     value={field.value}
                                 />
-                                {fieldState.error && (
-                                    <p className="text-red-500 text-sm">{fieldState.error.message}</p>
+                                {form.formState.errors[props.name] && (
+                                    <p className="text-sm text-red-600">
+                                        {form.formState.errors[props.name]?.message as string}
+                                    </p>
                                 )}
+
                             </div>
                         )}
                     />

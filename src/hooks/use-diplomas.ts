@@ -4,7 +4,7 @@ import { Subject } from '@/lib/types/types';
 import { useEffect, useState } from 'react';
 import { useDashboardGetAllSubjects, useDashboardPostSubjects } from '@/lib/query/DashboardQuery';
 
-export default function useDiplomasHook() {
+export function useDiplomasHook() {
     const [page, setPage] = useState(1)
     const [subjects, setSubjects] = useState<Subject[]>([])
     const [numberOfPages, setNumberOfPages] = useState(1)

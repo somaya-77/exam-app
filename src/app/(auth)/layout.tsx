@@ -6,7 +6,7 @@ export default function AuthLayout({
     children: React.ReactNode;
 }) {
     return (
-        <main className="h-screen grid grid-cols-1 lg:grid-cols-2">
+        <main className="h-full grid grid-cols-1 lg:grid-cols-2">
             <div className="hidden lg:block">
                 <AuthInfoPanel />
             </div>

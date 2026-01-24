@@ -1,5 +1,5 @@
 import { z } from "zod";
-
+// import { isValidPhoneNumber } from 'libphonenumber-js';
 export const registerSchema = z
     .object({
         firstName: z
@@ -19,15 +19,18 @@ export const registerSchema = z
             .email("Invalid email address"),
 
         phone: z
-            .string()
-            .regex(/^01[0-2,5]{1}[0-9]{8}$/, "Invalid Egyptian phone number"),
+  .string()
+  .regex(/^\+201[0125][0-9]{8}$/, "Invalid Egyptian phone number"),
+
+
 
         password: z
             .string()
             .min(8, "Password must be at least 8 characters"),
 
         rePassword: z
-            .string(),
+            .string()
+            .min(8, "Password must be at least 8 characters"),
     })
     .refine((data) => data.password === data.rePassword, {
         message: "Passwords do not match",

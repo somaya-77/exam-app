@@ -1,4 +1,4 @@
-import ExamApp from "../atoms/ExamApp";
+import ExamApp from "../atoms/exam-app";
 import Icon from "../atoms/Icon";
 
 const Logo = () => {

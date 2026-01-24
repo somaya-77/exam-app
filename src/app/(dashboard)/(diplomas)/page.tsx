@@ -3,7 +3,7 @@ import { Header } from '@/components/atoms/Header'
 import Icon from '@/components/atoms/Icon'
 import Cart from '@/components/atoms/Cart'
 import { Breadcrumb } from '@/components/atoms/Breadcrumb'
-import useDiplomasHook from '@/hooks/use-diplomas'
+import {useDiplomasHook} from '@/hooks/use-diplomas'
 
 export default function Page() {
   const { subjects, loadMore, page, numberOfPages } = useDiplomasHook()
