@@ -1,7 +1,7 @@
 // 'use client';
 
 import Link from "next/link";
-import Fields from "../organism/fields";
+import {Fields} from "@/components";
 import { FieldValues } from "react-hook-form";
 import { AuthFormProps } from "@/lib/types/types";
 

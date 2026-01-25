@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 
 @theme {
-  --color-background: white; 
+  --color-background: #f9fafb; 
   
   --font-inter: var(--font-inter);
   --font-geist-mono: var(--font-geist-mono);

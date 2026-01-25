@@ -1,6 +1,6 @@
 'use client'
 
-import AuthForm from "@/components/templates/AuthForm"
+import {AuthForm} from "@/components"
 import { useOTPHook } from "@/hooks/use-otp"
 import { otpInputs } from "@/lib/constance/constance"
 import { otpFormValues } from "@/lib/schemas/otp.schema"

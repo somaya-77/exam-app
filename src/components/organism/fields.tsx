@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FieldValues } from "react-hook-form";
 import { AuthFormProps } from "@/lib/types/types";
-import TypeInputs from "../molecules/TypeInputs";
+import TypeInputs from "../molecules/type-inputs";
 import { Button } from "../atoms/button";
 import RePathForm from "../atoms/re-path-form";
 import { MoveRight } from "lucide-react";

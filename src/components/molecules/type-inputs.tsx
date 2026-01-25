@@ -1,11 +1,11 @@
-
-'use client'
-import { Controller } from "react-hook-form";
+'use client';
+// import { Controller } from "react-hook-form";
 import { PasswordInput, Input, Label } from "@/components";
+import { Controller } from "react-hook-form";
 import { PhoneInput } from 'react-international-phone';
 import 'react-international-phone/style.css';
 
-const TypeInputs = ({ form, ...props }: any) => {
+export default function TypeInputs ({ form, ...props }: any)  {
 
     const inputStyle = "w-full flex flex-col gap-2"
 
@@ -74,4 +74,4 @@ const TypeInputs = ({ form, ...props }: any) => {
 
 }
 
-export default TypeInputs;
+

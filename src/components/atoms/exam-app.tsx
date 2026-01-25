@@ -1,6 +1,6 @@
-import { FileIcon } from "@/lib/svg"
+import { FileIcon } from "@/lib/svg";
 
-const ExamApp = () => {
+export default function ExamApp () {
     return (
         <div className="flex gap-2 w-full -ml-2 items-center">
             <FileIcon />
@@ -9,4 +9,3 @@ const ExamApp = () => {
     )
 }
 
-export default ExamApp

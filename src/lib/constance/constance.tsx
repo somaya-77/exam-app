@@ -1,5 +1,5 @@
 import { FocusedIcon, SmartIcon, TailoredIcon } from "../svg";
-import { PlatformData } from "../types/types";
+import { DataProps, PlatformData } from "../types/types";
 
 export const registerInputs = [
     { id: 1, label: "First Name", type: "text", name: "firstName", placeholder: "Ahmed" },
@@ -18,7 +18,7 @@ export const loginInputs = [
 
 export const forgotPasswordInputs = [
     { id: 1, label: "Email", placeholder: "user@example.com", type: "text", name: "" },
-    
+
 ];
 
 export const confirmInputs = [
@@ -34,4 +34,9 @@ export const platformData: PlatformData[] = [
     { id: 1, icon: <TailoredIcon />, title: "Tailored Diplomas", description: "Choose from specialized tracks like Frontend, Backend, and Mobile Development." },
     { id: 2, icon: <FocusedIcon />, title: "Focused Exams", description: "Access topic-specific tests including HTML, CSS, JavaScript, and more." },
     { id: 3, icon: <SmartIcon />, title: "Smart Multi-Step Forms", description: "Choose from specialized tracks like Frontend, Backend, and Mobile Development." },
+];
+
+export const data: DataProps[] = [
+    { id: 1, title: "Diplomas", icon: "GraduationCap", path: "/" },
+    { id: 2, title: "Account Settings", icon: "UserRound", path: "/account" }
 ];

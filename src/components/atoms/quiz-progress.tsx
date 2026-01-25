@@ -1,10 +1,6 @@
-// components/quiz/QuizProgress.tsx
-interface Props {
-  current: number;
-  total: number;
-}
+import { QuizProgressProps } from "@/lib/types/types";
 
-export function QuizProgress({ current, total }: Props) {
+export default function QuizProgress({ current, total }: QuizProgressProps) {
   const percent = (current / total) * 100;
 
   return (

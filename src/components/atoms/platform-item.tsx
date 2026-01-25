@@ -1,7 +1,4 @@
-import { TailoredIcon } from "@/lib/svg";
-import Icon from "./Icon"
-
-const PlatformItem = ({ ...props }) => {
+export default function PlatformItem ({ ...props }) {
   return (
     <div className="flex gap-4 items-start ">
       <div>{props.icon}</div>
@@ -14,4 +11,4 @@ const PlatformItem = ({ ...props }) => {
   )
 }
 
-export default PlatformItem;
+

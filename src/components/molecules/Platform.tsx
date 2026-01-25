@@ -1,7 +1,7 @@
-import PlatformItem from "../atoms/PlatformItem";
+import PlatformItem from "../atoms/platform-item";
 import { platformData } from "@/lib/constance/constance";
 
-const Platform = () => {
+export default function Platform ()  {
     return (
         <div className="flex flex-col gap-10">
             {platformData.map((item) => {
@@ -13,4 +13,4 @@ const Platform = () => {
     )
 }
 
-export default Platform
+

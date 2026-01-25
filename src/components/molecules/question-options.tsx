@@ -1,17 +1,11 @@
-import { Option } from "@/lib/features/types";
+import { QuestionOptionsProps } from "@/lib/types/types";
+import { Label } from "@/components";
 
-
-interface Props {
-    options: Option[];
-    value?: string;
-    onChange: (id: string) => void;
-}
-
-export function QuestionOptions({ options, value, onChange }: Props) {
+export default function QuestionOptions({ options, value, onChange }: QuestionOptionsProps) {
     return (
         <div className="space-y-3 mt-4">
             {options.map((option) => (
-                <label
+                <Label
                     key={option.id}
                     className="flex items-center gap-3 p-3 bg-gray-50 rounded cursor-pointer"
                 >
@@ -21,7 +15,7 @@ export function QuestionOptions({ options, value, onChange }: Props) {
                         onChange={() => onChange(option.id)}
                     />
                     {option.label}
-                </label>
+                </Label>
             ))}
         </div>
     );

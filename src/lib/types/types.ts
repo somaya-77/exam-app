@@ -1,11 +1,30 @@
 import { FieldValues, UseFormReturn } from "react-hook-form";
 
+
 export type Status = "default" | "error" | "disabled";
+
+export interface Option {
+    id: string;
+    label: string;
+}
+
+export interface Question {
+    id: string;
+    title: string;
+    options: Option[];
+}
+
+export interface Quiz {
+    title: string;
+    category: string;
+    questions: Question[];
+}
 
 
 export type Subject = {
-    _id: string
-    name: string
+    _id: string;
+    name: string;
+    icon: string;
 };
 
 export interface PlatformData {
@@ -33,5 +52,30 @@ export interface AuthFormProps<T extends FieldValues> {
     titleLinkPage?: string;
     description?: string;
     icon?: boolean;
+}
+
+export interface DataProps {
+    id: number;
+    title: string;
+    icon: string;
+    path: string;
+}
+
+export interface QuizProgressProps {
+    current: number;
+    total: number;
+}
+
+export interface QuestionOptionsProps {
+    options: Option[];
+    value?: string;
+    onChange: (id: string) => void;
+}
+
+export interface QuizNavigationProps {
+    onNext: () => void;
+    onPrev: () => void;
+    isFirst: boolean;
+    isLast: boolean;
 }
 

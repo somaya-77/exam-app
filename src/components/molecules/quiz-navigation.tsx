@@ -1,17 +1,14 @@
 // components/quiz/QuizNavigation.tsx
-interface Props {
-  onNext: () => void;
-  onPrev: () => void;
-  isFirst: boolean;
-  isLast: boolean;
-}
+
+import { QuizNavigationProps } from "@/lib/types/types";
+
 
 export function QuizNavigation({
   onNext,
   onPrev,
   isFirst,
   isLast,
-}: Props) {
+}: QuizNavigationProps) {
   return (
     <div className="flex justify-between mt-8">
       <button

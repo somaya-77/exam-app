@@ -1,4 +1,4 @@
-import OTPForm from "./otp-form";
+import OTPForm from "../../../components/templates/auth/otp-form";
 
 
 export default function Page() {

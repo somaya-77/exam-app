@@ -1,5 +1,6 @@
-import { Breadcrumb } from "@/components/atoms/Breadcrumb";
-import Sidebar from "@/components/organism/Sidebar";
+import { Navbar } from "@/components";
+import { Breadcrumb } from "@/components/atoms/breadcrumb";
+import Sidebar from "@/components/organism/sidebar";
 
 export default function DashboardLayout({
   children,
@@ -11,7 +12,7 @@ export default function DashboardLayout({
       {/* <Sidebar /> */}
       <Sidebar />
       <div className="ml-80 flex-1">
-        {/* <Navbar /> */}
+        <Navbar />
         <main>{children}</main>
       </div>
     </div>

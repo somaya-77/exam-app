@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils"
-import ExamApp from "../atoms/exam-app"
-import Platform from "../molecules/Platform"
+import { ExamApp, Platform } from "@/components"
 
 export default function AuthInfoPanel() {
     return (

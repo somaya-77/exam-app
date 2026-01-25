@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Status } from "@/lib/types/types";
 import { Slot } from "@radix-ui/react-slot";
-import { ChevronRight, MoreHorizontal } from "lucide-react";
+import { MoreHorizontal, Slash } from "lucide-react";
 
 const Breadcrumb = React.forwardRef<
   HTMLElement,
@@ -55,7 +55,7 @@ const BreadcrumbItem = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <li
     ref={ref}
-    className={cn("inline-flex items-center gap-1.5", className)}
+    className={cn("inline-flex items-center text-gray-400 text-sm gap-1.5", className)}
     {...props}
   />
 ));
@@ -128,10 +128,10 @@ const BreadcrumbSeparator = ({
   <li
     role="presentation"
     aria-hidden="true"
-    className={cn("[&>svg]:w-3.5 [&>svg]:h-3.5 text-zinc-400 dark:text-zinc-600", className)}
+    className={cn("[&>svg]:w-3.5 [&>svg]:h-3.5 text-gray-400", className)}
     {...props}
   >
-    {children ?? <ChevronRight />}
+    {children ?? <Slash className="-rotate-12"/>}
   </li>
 );
 BreadcrumbSeparator.displayName = "BreadcrumbSeparator";
@@ -163,3 +163,5 @@ export {
   BreadcrumbSeparator,
   BreadcrumbEllipsis,
 };
+
+

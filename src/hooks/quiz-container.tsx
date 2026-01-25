@@ -1,9 +1,9 @@
 'use client'
-import { Quiz } from "@/lib/features/types";
+import { Quiz } from "@/lib/types/types";
 import { useState } from "react";
 
 
-export function useQuiz(quiz: Quiz) {
+export default function useQuiz(quiz: Quiz) {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
 

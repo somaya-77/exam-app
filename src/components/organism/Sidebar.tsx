@@ -1,10 +1,9 @@
-import SidebarLinks from '../molecules/SidebarLinks';
-import Logo from '../molecules/Logo';
-import UserInfo from '../molecules/UserInfo';
+import {SidebarLinks, Logo,UserInfo} from '@/components';
 
-const Sidebar = () => {
+
+export default function Sidebar () {
   return (
-    <aside className='fixed left-0 top-0 h-screen w-80 flex flex-col justify-between gap-12 bg-secondary p-8 z-50'>
+    <aside className='fixed left-0 top-0 h-screen w-80 flex flex-col justify-between gap-12 bg-blue-50 p-8 z-50 '>
       <div className='flex flex-col gap-12'>
         <Logo />
         <SidebarLinks />
@@ -16,5 +15,3 @@ const Sidebar = () => {
     </aside>
   )
 }
-
-export default Sidebar

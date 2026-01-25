@@ -1,6 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
-import { GraduationCap, UserRound, EllipsisVertical,ChevronDown,Timer } from "lucide-react";
+import { GraduationCap, UserRound, EllipsisVertical,ChevronDown,Timer, CircleQuestionMark } from "lucide-react";
 import { Logo, FileIcon, TailoredIcon, FocusedIcon,SmartIcon } from "@/lib/svg";
 
 
@@ -10,6 +10,7 @@ const iconMap: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>
     TailoredIcon,
     FocusedIcon,
     SmartIcon,
+    CircleQuestionMark,
     //
     UserRound,
     GraduationCap,
@@ -28,7 +29,7 @@ export type IconProps = {} & React.SVGProps<SVGSVGElement> & {
 };
 
 
-const Icon = ({ name, size, disabled, className, ...props }: IconProps) => {
+export default function Icon ({ name, size, disabled, className, ...props }: IconProps) {
 
     const Comp = (iconMap[name as string] ?? (() => null)) as React.ComponentType<React.SVGProps<SVGSVGElement>>;
     const componentClassName = cn(
@@ -40,4 +41,4 @@ const Icon = ({ name, size, disabled, className, ...props }: IconProps) => {
     return (<Comp {...props} className={componentClassName} />)
 }
 
-export default Icon;
+
