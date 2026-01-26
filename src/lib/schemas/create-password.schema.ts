@@ -1,22 +1,15 @@
 import { z } from "zod";
+import { passwordSchema } from "./login.schema";
 
 export const createPasswordSchema = z
     .object({
-        password: z
-            .string()
-            .min(8, "Password must be at least 8 characters"),
-
-        rePassword: z
-            .string(),
+        email: z.email(),
+        newPassword: passwordSchema,
     })
-    .refine((data) => data.password === data.rePassword, {
-        message: "Passwords do not match",
-        path: ["rePassword"],
-    });
 
 export const createPasswordDefaultValues: createPasswordFormValues = {
-    password: "",
-    rePassword: "",
+    email: "",
+    newPassword: "",
 };
 
 

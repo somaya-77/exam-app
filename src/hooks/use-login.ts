@@ -8,9 +8,6 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 export function useLoginHook() {
-
-    const session = useSession();
-    console.log("session in useLogin =", session);
     // navigation
     const router = useRouter()
 

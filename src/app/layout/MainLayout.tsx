@@ -16,7 +16,7 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
     return (
         <NextAuthProvider>
             <QueryClientProvider client={queryClient}>
-                <Toaster />
+                <Toaster position="top-center"/>
                 {children}
             </QueryClientProvider>
         </NextAuthProvider>

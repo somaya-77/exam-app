@@ -18,6 +18,7 @@ export default function RePathForm({ title }: { title: string }) {
             path = "/login";
             break;
 
+        case "Create a New Password":
         case "Forgot Password":
         case "Verify OTP":
             text = "Don't have an account?";

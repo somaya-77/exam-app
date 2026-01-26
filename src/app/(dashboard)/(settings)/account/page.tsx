@@ -1,8 +1,7 @@
+import {Profile} from "@/components";
 
 
 export default function Page() {
 
-    return (
-        <div>cmrebfhr</div>
-    )
+    return (<Profile />)
 }

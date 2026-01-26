@@ -5,6 +5,7 @@ import useRegisterHook from "@/hooks/use-register";
 import {AuthForm} from "@/components";
 import { RegisterFormValues } from "@/lib/schemas/register.schema";
 
+
 export default function RegisterForm() {
     const { form, onSubmit } = useRegisterHook()
 

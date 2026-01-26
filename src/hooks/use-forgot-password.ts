@@ -15,7 +15,8 @@ export function useForgotPasswordHook() {
     });
 
     const onSubmit = (data: ForgotPasswordFormValues) => {
-        // forgotPasswordMutation.mutate(data);
+        console.log("forgot", data)
+        forgotPasswordMutation.mutate(data);
     };
 
     return {

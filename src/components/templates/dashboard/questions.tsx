@@ -1,53 +1,57 @@
 
 'use client'
 
-import { BackLink, Header, Icon } from '@/components'
-import { useDashboardGetAllExams, useDashboardGetAllQuestions, useDashboardGetAllSubjects, useDashboardPostSubjects } from '@/lib/query/DashboardQuery'
-import { GraduationCap } from 'lucide-react'
+import { BackLink, ControlShowQuestion, Header, SingleQuestion } from '@/components'
+import { useDashboardGetAllQuestions } from '@/lib/query/DashboardQuery'
 import { useSession } from 'next-auth/react'
-import Link from 'next/link'
-
-
-
+import { useState } from 'react'
 
 export default function Questions() {
-      const { data: session, status } = useSession();
-        const token = session?.accessToken;
+    const { data: session, status } = useSession();
+    const token = session?.accessToken;
     const { data, isLoading, isFetching } = useDashboardGetAllQuestions(token);
+
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const questions = data?.questions || [];
+    const currentQuestion = questions[currentIndex];
+    console.log("currentQuestion", currentQuestion)
+    const handleNext = () => {
+        if (currentIndex < questions.length - 1) {
+            setCurrentIndex(prev => prev + 1)
+        }
+    }
+
+    const handlePrev = () => {
+        if (currentIndex > 0) {
+            setCurrentIndex(prev => prev - 1)
+        }
+    }
+
     return (
-        <>
+        <section className="flex flex-col gap-6 p-5">
 
-            <section className="flex flex-col gap-6 p-5">
+            <div className='flex gap-4'>
+                <BackLink />
+                <Header title={`[ Quiz] Questions`} icon="CircleQuestionMark" />
+            </div>
 
-                <div className='flex gap-4'>
-                    <BackLink />
-                    <Header title={`[ Quiz] Questions`} icon="CircleQuestionMark" />
-                </div>
+            <SingleQuestion question={currentQuestion} />
+            <div>
+                <ControlShowQuestion
+                    onNext={handleNext}
+                    onPrev={handlePrev}
+                    isFirst={currentIndex === 0}
+                    isLast={currentIndex === questions.length - 1}
+                    currentQuestion={currentQuestion}
+                />
+            </div>
 
-                <ul className='flex flex-col gap-2'>
-                    {data?.questions.map((exam: any) => (
-                        <li
-                            key={exam._id}
-                            className='bg-blue-50 flex items-center justify-between p-4'
-                        >
-                            <Link href={``} className="flex justify-between w-full">
-                                <div>
-                                    <h3 className="text-lg text-primary font-semibold">{exam.title}</h3>
-                                    <p className="text-gray-400">{exam.numberOfQuestions} Questions</p>
-                                </div>
-
-                                <div className='flex items-center'>
-                                    <Icon name="Timer" className="inline-block size-5 text-gray-400 mr-2" />
-                                    <p className="text-gray-400">{exam.duration} Minutes</p>
-                                </div>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-
-
-            </section>
-        </>
+            <div className="h-20 flex justify-center items-center">
+                {isLoading && (
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" />
+                )}
+            </div>
+        </section>
     );
 };
 

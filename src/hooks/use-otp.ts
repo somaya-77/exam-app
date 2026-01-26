@@ -1,9 +1,12 @@
 'use client'
+import { useOTPMutation } from "@/lib/query/AuthQuery";
 import { otpDefaultValues, otpFormValues, otpSchema } from "@/lib/schemas/otp.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
 export function useOTPHook() {
+    const otpMutation = useOTPMutation();
+
     const form = useForm<otpFormValues>({
         resolver: zodResolver(otpSchema),
         defaultValues: otpDefaultValues,
@@ -11,6 +14,7 @@ export function useOTPHook() {
 
     const onSubmit = (data: otpFormValues) => {
         // forgotPasswordMutation.mutate(data);
+        otpMutation.mutate(data)
     };
 
     return {

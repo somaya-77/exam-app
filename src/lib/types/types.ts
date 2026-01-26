@@ -79,3 +79,21 @@ export interface QuizNavigationProps {
     isLast: boolean;
 }
 
+export interface Exam {
+    duration: number;
+    numberOfQuestions: number;
+    title: string;
+    active: boolean;
+}
+
+export interface AnswersProps {
+    answer: string;
+    key: string;
+    correct: string;
+}
+export interface SingleQuestionProps {
+    question: string;
+    exam: Exam;
+    answers: AnswersProps[]
+}
+

@@ -9,6 +9,7 @@ import { createPasswordDefaultValues, createPasswordFormValues, createPasswordSc
 export function useCreatePasswordHook() {
 
     const createPasswordMutation = useCreatePasswordMutation();
+    
     const form = useForm<createPasswordFormValues>({
         resolver: zodResolver(createPasswordSchema),
         defaultValues: createPasswordDefaultValues,

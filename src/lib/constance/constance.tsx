@@ -11,23 +11,31 @@ export const registerInputs = [
     { id: 7, label: "Confirm Password", type: "password", name: "rePassword" }
 ];
 
+export const profileInputs = [
+    { id: 1, label: "First Name", type: "text", name: "firstName", placeholder: "Ahmed" },
+    { id: 2, label: "Last Name", type: "text", name: "lastName", placeholder: "Abdullah" },
+    { id: 3, label: "username", type: "text", name: "username", placeholder: "user123" },
+    { id: 4, label: "Email", type: "text", name: "email", placeholder: "user@example.com" },
+    { id: 5, label: "Phone", type: "phone", name: "phone", placeholder: "1012345678" },
+];
+
 export const loginInputs = [
     { id: 1, label: "Email", placeholder: "user@example.com", type: "text", name: "email" },
     { id: 2, label: "Password", type: "password", name: "password" }
 ];
 
 export const forgotPasswordInputs = [
-    { id: 1, label: "Email", placeholder: "user@example.com", type: "text", name: "" },
+    { id: 1, label: "Email", placeholder: "user@example.com", type: "text", name: "email" },
 
 ];
 
 export const confirmInputs = [
-    { id: 1, label: "New Password", type: "password", name: "password" },
-    { id: 2, label: "Confirm New Password", type: "password", name: "rePassword" }
-]
+    { id: 1, label: "Your Email", type: "text", name: "email" },
+    { id: 2, label: "New Password", type: "password", name: "newPassword" }
+];
 
 export const otpInputs = [
-    { id: 1, label: "OTP Code", placeholder: "Enter 6-digit code", type: "text", name: "otp" },
+    { id: 1, label: "OTP Code", type: "otp", name: "resetCode" },
 ];
 
 export const platformData: PlatformData[] = [
@@ -39,4 +47,10 @@ export const platformData: PlatformData[] = [
 export const data: DataProps[] = [
     { id: 1, title: "Diplomas", icon: "GraduationCap", path: "/" },
     { id: 2, title: "Account Settings", icon: "UserRound", path: "/account" }
+];
+
+
+export const accountSettingsData: DataProps[] = [
+    { id: 1, title: "Profile", icon: "CircleUserRound", path: "/" },
+    { id: 2, title: "Change Password", icon: "Lock", path: "/account" }
 ];

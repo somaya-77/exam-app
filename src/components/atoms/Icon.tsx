@@ -1,6 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
-import { GraduationCap, UserRound, EllipsisVertical,ChevronDown,Timer, CircleQuestionMark } from "lucide-react";
+import { GraduationCap, UserRound, EllipsisVertical,ChevronDown,Timer, CircleQuestionMark, LogOut, Lock, CircleUserRound, ArrowRight, ChevronLeft, ChevronRight, MoveLeft, CheckIcon, ClosedCaption, X, Check } from "lucide-react";
 import { Logo, FileIcon, TailoredIcon, FocusedIcon,SmartIcon } from "@/lib/svg";
 
 
@@ -10,10 +10,21 @@ const iconMap: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>
     TailoredIcon,
     FocusedIcon,
     SmartIcon,
+    ChevronLeft,
+    ArrowRight,
+    ChevronRight,
     CircleQuestionMark,
+    MoveLeft,
+    CheckIcon,
+    ClosedCaption,
+    X,
+    Check,
     //
     UserRound,
     GraduationCap,
+    LogOut,
+    Lock,
+    CircleUserRound,
     Logo,
     Timer,
     EllipsisVertical,

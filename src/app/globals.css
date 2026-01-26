@@ -1,9 +1,21 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+.react-international-phone-input-container .react-international-phone-country-selector-button {
+  background-color: transparent;
+  padding: 0.5rem;
+  border-radius: 0 !important;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.react-international-phone-input-container .react-international-phone-input {
+  border-radius: 0 !important;
+}
+
 @theme {
-  --color-background: #f9fafb; 
-  
+  --color-background: #f9fafb;
+
   --font-inter: var(--font-inter);
   --font-geist-mono: var(--font-geist-mono);
 }
@@ -15,6 +27,6 @@
   }
 
   .title {
- font-family: var(--font-inter);
+    font-family: var(--font-inter);
   }
 }

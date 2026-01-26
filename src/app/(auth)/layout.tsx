@@ -1,4 +1,4 @@
-import AuthInfoPanel from "@/components/templates/AuthInfoPanel";
+import {AuthInfoPanel} from "@/components";
 
 export default function AuthLayout({
     children,
