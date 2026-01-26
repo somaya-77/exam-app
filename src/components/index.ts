@@ -1,5 +1,5 @@
 // ATOMS
-import { Avatar } from "./atoms/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "./atoms/avatar";
 import {
     Breadcrumb,
     BreadcrumbList,
@@ -71,6 +71,7 @@ export {
     InputOTP,
     RePathForm,
     Breadcrumb,
+     AvatarFallback, AvatarImage,
     QuestionCard,
     PlatformItem,
     QuizProgress,

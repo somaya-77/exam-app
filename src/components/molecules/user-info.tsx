@@ -1,7 +1,7 @@
 'use client'
-import Icon from "../atoms/icon";
+
 import { useSession } from "next-auth/react";
-import { Avatar, AvatarFallback, AvatarImage } from "../atoms/avatar";
+import { Avatar, AvatarFallback, AvatarImage,Icon } from "@/components";
 
 
 export default function UserInfo() {

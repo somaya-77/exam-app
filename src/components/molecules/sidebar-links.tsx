@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Icon from "../atoms/icon";
+import {Icon} from "@/components";
 import { usePathname } from "next/navigation";
 import { DataProps } from "@/lib/types/types";
 import { data } from "@/lib/constance/constance";
