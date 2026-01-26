@@ -52,6 +52,7 @@ export interface AuthFormProps<T extends FieldValues> {
     titleLinkPage?: string;
     description?: string;
     icon?: boolean;
+    email?: string | null | undefined;
 }
 
 export interface DataProps {

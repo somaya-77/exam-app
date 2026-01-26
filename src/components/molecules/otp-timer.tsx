@@ -3,7 +3,7 @@
 import { ForgotPasswordFormValues } from '@/lib/schemas/forgot-password.schema';
 import { useState, useEffect } from 'react';
 
-export default function OTPTimer({ initialSeconds = 60, onResend,email }: { initialSeconds?: number, onResend: (email: ForgotPasswordFormValues) => void, email: string}) {
+export default function OTPTimer({ initialSeconds = 60, onResend,email }: { initialSeconds?: number, onResend: (email: ForgotPasswordFormValues) => void, email: string | null | undefined}) {
     const [seconds, setSeconds] = useState(initialSeconds);
 
     useEffect(() => {
@@ -14,8 +14,10 @@ export default function OTPTimer({ initialSeconds = 60, onResend,email }: { init
     }, [seconds]);
 
     const handleResend = () => {
-        setSeconds(initialSeconds); 
-        onResend({email: email}); 
+        if (email) {
+            setSeconds(initialSeconds); 
+            onResend({email}); 
+        }
     };
 
     return (

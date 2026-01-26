@@ -6,20 +6,14 @@ import { AuthFormProps } from "@/lib/types/types";
 import { Button, TypeInputs, RePathForm, Icon, OTPTimer } from "@/components";
 import { useForgotPasswordMutation } from "@/lib/query/AuthQuery";
 import { ForgotPasswordFormValues } from "@/lib/schemas/forgot-password.schema";
-import { useSearchParams } from "next/navigation";
 
-export default function Fields<T extends FieldValues>({ title, data, titleBtn, handleSubmit, path, form, titleLinkPage, icon }: AuthFormProps<T>) {
-    const searchParams = useSearchParams();
-    const email = searchParams.get('email');
+export default function Fields<T extends FieldValues>({ title, data, titleBtn, handleSubmit, path, form, titleLinkPage, icon, email }: AuthFormProps<T>) {
     const forgotPasswordMutation = useForgotPasswordMutation();
-
 
     const handleResendOTP = (email: ForgotPasswordFormValues) => {
         console.log("forgot", email)
         forgotPasswordMutation.mutate(email);
     };
-
-
 
     return (
         <form onSubmit={handleSubmit} >

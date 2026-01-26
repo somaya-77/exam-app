@@ -4,11 +4,9 @@ import Link from "next/link";
 import { BackLink, Fields } from "@/components";
 import { FieldValues } from "react-hook-form";
 import { AuthFormProps } from "@/lib/types/types";
-import { useSearchParams } from "next/navigation";
 
-export default function AuthForm<T extends FieldValues>({ title, data, titleBtn, handleSubmit, path, form, titleLinkPage, description, icon }: AuthFormProps<T>) {
-    const searchParams = useSearchParams();
-    const email = searchParams.get('email');
+export default function AuthForm<T extends FieldValues>({ title, data, titleBtn, handleSubmit, path, form, titleLinkPage, description, icon, email }: AuthFormProps<T>) {
+
     return (
         <div className="h-screen flex flex-col gap-4 w-2/3 m-auto justify-center">
             {title === "Verify OTP" && <BackLink otp />}
@@ -21,7 +19,7 @@ export default function AuthForm<T extends FieldValues>({ title, data, titleBtn,
             </div>}
 
             {/* inputs */}
-            <Fields data={data} path={path} titleLinkPage={titleLinkPage} form={form} icon={icon} titleBtn={titleBtn} handleSubmit={handleSubmit} title={title} />
+            <Fields data={data} path={path} titleLinkPage={titleLinkPage} form={form} icon={icon} titleBtn={titleBtn} handleSubmit={handleSubmit} title={title} email={email}/>
         </div>
     )
 }

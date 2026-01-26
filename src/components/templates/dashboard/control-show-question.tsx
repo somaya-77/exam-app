@@ -1,7 +1,7 @@
 import { Button, Icon, Timer } from "@/components";
 
 
-export default function ControlShowQuestion({ onNext, onPrev, isFirst, isLast, currentQuestion }) {
+export default function ControlShowQuestion({ onNext, onPrev, isFirst, isLast, currentQuestion }: any) {
 
     console.log("du", currentQuestion?.exam?.duration)
     return (

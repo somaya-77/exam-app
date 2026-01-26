@@ -1,4 +1,4 @@
-import ForgotPasswordForm from "./forgot-password-form";
+import ForgotPasswordForm from "@/components/templates/auth/forgot-password-form";
 
 
 export default function page () {
