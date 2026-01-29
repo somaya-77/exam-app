@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { passwordSchema } from "./login.schema";
+// import { isValidPhoneNumber } from "react-phone-number-input";
+
 // import { isValidPhoneNumber } from 'libphonenumber-js';
 export const registerSchema = z
     .object({
@@ -16,11 +18,11 @@ export const registerSchema = z
             .min(3, "Username must be at least 3 characters"),
 
         email: z
-            .string()
             .email("Invalid email address"),
         phone: z
             .string()
-            .regex(/^\+201[0125][0-9]{8}$/, "Invalid Egyptian phone number"),
+            .min(4, "Phone number is too short")
+            .max(20, "Phone number is too long"),
         password: passwordSchema,
 
         rePassword: z.string().min(1, "Please confirm your password"),

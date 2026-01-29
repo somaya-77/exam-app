@@ -1,8 +1,5 @@
 import { AnswersProps } from "@/lib/types/types";
 
-
-
-
 export default function Answers({ answer }: { answer: AnswersProps }) {
 
     return (

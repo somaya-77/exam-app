@@ -18,9 +18,10 @@ export default function useRegisterHook() {
 
         const payload = {
             ...data,
-            phone: toLocalEgyptianPhone(data.phone),
+            // phone: toLocalEgyptianPhone(data.phone),
         };
         registerMutation.mutate(payload);
+        
     };
 
     return {

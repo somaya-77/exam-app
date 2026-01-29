@@ -1,69 +1,68 @@
-// 'use client';
-
-// import { useEffect, useState } from "react";
-
-// export default function Timer({ duration, onTimeUp }) {
-
-//     console.log("duration",duration)
-//     const [timeLeft, setTimeLeft] = useState<Number>(25);
-//     useEffect(() => {
-//         if (timeLeft <= 0) {
-//             onTimeUp();
-//             return;
-//         }
-
-//         const timerId = setInterval(() => {
-//             setTimeLeft(prev => prev - 1);
-//         }, 1000);
-
-//         return () => clearInterval(timerId);
-//     }, [timeLeft]);
-
-//     const formatTime = (seconds) => {
-//         const mins = Math.floor(seconds / 60);
-//         const secs = seconds % 60;
-//         return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-//     };
-
-//     return (
-//         <span className="font-bold">{formatTime(timeLeft)}</span>
-//     )
-// }
-
-'use client';
-
+"use client";
 import { useEffect, useState } from "react";
 
-interface TimerProps {
-    duration: number;
-    onTimeUp: () => void; 
-}
+type TimerProps = {
+  duration: number; // seconds
+  onTimeUp: () => void;
+};
 
 export default function Timer({ duration, onTimeUp }: TimerProps) {
-    const [timeLeft, setTimeLeft] = useState<number>(duration);
+  const [timeLeft, setTimeLeft] = useState(duration);
 
-    useEffect(() => {
-        if (timeLeft <= 0) {
-            onTimeUp();
-            return;
-        }
+  useEffect(() => {
+    setTimeLeft(duration);
+  }, [duration]);
 
-        const timerId = setInterval(() => {
-            setTimeLeft((prev) => prev - 1);
-        }, 1000);
+  useEffect(() => {
+    if (timeLeft <= 0) {
+      onTimeUp();
+      return;
+    }
 
-        return () => clearInterval(timerId);
-    }, [timeLeft, onTimeUp]); 
+    const interval = setInterval(() => {
+      setTimeLeft((prev) => prev - 1);
+    }, 1000);
 
-    const formatTime = (seconds: number): string => {
-        const mins = Math.floor(seconds / 60);
-        const secs = seconds % 60;
-        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-    };
+    return () => clearInterval(interval);
+  }, [timeLeft, onTimeUp]);
 
-    return (
-        <span className="font-bold text-red-600">
-            {formatTime(timeLeft)}
-        </span>
-    );
+  const radius = 25;
+  const circumference = 2 * Math.PI * radius;
+  const progress = timeLeft / duration;
+  const strokeDashoffset = circumference * (1 - progress);
+
+  return (
+    <div className="relative">
+      <svg className="w-16 h-16">
+        {/* background circle */}
+        <circle
+          cx="32"
+          cy="32"
+          r={radius}
+          stroke="#E5E7EB"
+          strokeWidth="8"
+          fill="transparent"
+        />
+
+        {/* progress circle */}
+        <circle
+          cx="32"
+          cy="32"
+          r={radius}
+          stroke="#2563EB"
+          strokeWidth="8"
+          fill="transparent"
+          strokeDasharray={circumference}
+          strokeDashoffset={strokeDashoffset}
+          // strokeLinecap="round"
+          className="transition-all duration-1000"
+        />
+      </svg>
+
+      {/* center text */}
+      <div className="absolute inset-0 flex items-center justify-center text-xs">
+        {timeLeft}:00
+      </div>
+    </div>
+  );
 }

@@ -8,6 +8,9 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 export function useLoginHook() {
+    // state
+const s = useSession()
+console.log("s",s)
     // navigation
     const router = useRouter()
 
@@ -15,7 +18,6 @@ export function useLoginHook() {
         resolver: zodResolver(loginSchema),
         defaultValues: loginDefaultValues,
     });
-    console.log("errors", form.formState.errors);
 
     const onSubmit = async (data: loginFormValues) => {
         const { email, password } = data;
@@ -26,9 +28,7 @@ export function useLoginHook() {
                 password,
                 redirect: false,
             });
-            console.log("response from signIn =", response);
             if (response?.status === 200) {
-                console.log("Login successful!", response);
                 toast.success("Login successful!", {
                     duration: 2000,
                     onAutoClose: () => {
@@ -36,7 +36,7 @@ export function useLoginHook() {
                     }
                 });
             } else {
-                console.log("Login failed:", response?.error);
+                toast.error(response?.error);
             }
         } catch (err) {
             console.error("Unexpected error:", err);

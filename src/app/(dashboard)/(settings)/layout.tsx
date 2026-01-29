@@ -1,7 +1,5 @@
 import { BackLink, Header, ListAccount } from "@/components";
 
-
-
 export default function SettingsLayout({
     children,
 }: {

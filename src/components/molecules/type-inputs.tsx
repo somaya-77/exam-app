@@ -50,7 +50,7 @@ export default function TypeInputs({ form, ...props }: any) {
                             <div className="">
                                 <PhoneInput
                                     {...field}
-                                    defaultCountry='eg'
+                                    defaultCountry='eg'                                  
                                     onChange={field.onChange}
                                     onBlur={field.onBlur}
                                     value={field.value}

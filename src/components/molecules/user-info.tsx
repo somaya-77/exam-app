@@ -5,17 +5,14 @@ import { Avatar, AvatarFallback, AvatarImage,Icon } from "@/components";
 
 
 export default function UserInfo() {
-
     const session = useSession()
-    console.log("session",session?.data?.accessToken)
-
     const user = session?.data?.user;
     return (
         <div className="flex items-center gap-2">
-            <Avatar className="border border-blue-500">
+            {/* <Avatar className="border border-blue-500">
                 <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
                 <AvatarFallback>CN</AvatarFallback>
-            </Avatar>
+            </Avatar> */}
 
             <div className="flex-1">
                 <h3 className="text-blue-500">{user?.username}</h3>

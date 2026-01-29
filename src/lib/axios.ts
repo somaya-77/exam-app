@@ -1,22 +1,21 @@
+// lib/axios.ts
 import axios from "axios";
-import { useSession } from "next-auth/react";
-// import Cookies from "js-cookie";
+import { getSession } from "next-auth/react";
 
 export const axiosInstance = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_BASE_URL,
+  baseURL: process.env.NEXT_PUBLIC_BASE_URL,
 });
 
-// axiosInstance.interceptors.request.use(
-//     (config) => {
+axiosInstance.interceptors.request.use(
+  async (config) => {
+    const session = await getSession();
 
-//            const session = useSession()
-//            const token = session?.accessToken;
-//         if (token) {
-//             config.headers.token = token;
+    if (session?.accessToken) {
+      config.headers.token = session.accessToken;
+     
+    }
 
-//         }
-
-//         return config;
-//     },
-//     (error) => Promise.reject(error)
-// );
+    return config;
+  },
+  (error) => Promise.reject(error)
+);

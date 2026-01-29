@@ -1,22 +1,15 @@
 'use client';
 
-import { data, profileInputs, registerInputs } from "@/lib/constance/constance";
-import RegisterForm from "../../auth/register-form";
+import { profileInputs } from "@/lib/constance/constance";
 import { Button, TypeInputs } from "@/components";
-import useRegisterHook from "@/hooks/use-register";
 import { useSession } from "next-auth/react";
-import { useEditProfile, useRegisterMutation } from "@/lib/query/AuthQuery";
 import { useEffect } from "react";
 import useProfileHook from "@/hooks/use-profile";
 
-
 export default function Profile() {
     const { data: session } = useSession();
-    const token = session?.accessToken;
     const data = session?.user;
-    console.log("session user data", data);
-    const mutation = useEditProfile(token);
-    const { form, onSubmit } = useProfileHook()
+    const { form, onSubmit, deleteAccount } = useProfileHook()
 
     useEffect(() => {
         form.reset({
@@ -31,7 +24,6 @@ export default function Profile() {
 
     return (
         <form onSubmit={form.handleSubmit(onSubmit)} className="h-[90%]">
-
             <div className="flex flex-col gap-6 justify-center items-center w-full ">
                 <div className="flex gap-6 w-full">
                     {profileInputs
@@ -53,8 +45,8 @@ export default function Profile() {
             </div>
 
             <div className="flex gap-5 mt-10">
-                <Button variant="danger">Delete My Account</Button>
-                <Button type="submit">Save Changes</Button>
+                <Button variant="danger" onClick={() => deleteAccount()}>Delete My Account</Button>
+                <Button type="submit" loading={form.formState.isSubmitting}>Save Changes</Button>
             </div>
 
         </form>

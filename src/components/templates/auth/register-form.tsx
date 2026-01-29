@@ -10,7 +10,7 @@ export default function RegisterForm() {
     const { form, onSubmit } = useRegisterHook()
 
     return (
-        <AuthForm<RegisterFormValues> title="Create Account" data={registerInputs} titleBtn="Create Account" handleSubmit={form.handleSubmit(onSubmit)}  form={form} path=""/>
+        <AuthForm<RegisterFormValues> title="Create Account" data={registerInputs} titleBtn="Create Account" handleSubmit={form.handleSubmit(onSubmit)}  form={form} path="" />
     )
 }
 

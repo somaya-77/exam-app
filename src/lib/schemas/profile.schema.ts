@@ -14,11 +14,11 @@ export const profileSchema = z
             .min(3, "Username must be at least 3 characters"),
 
         email: z
-            .string()
             .email("Invalid email address"),
         phone: z
             .string()
-            .regex(/^\+201[0125][0-9]{8}$/, "Invalid Egyptian phone number"),
+            .min(4, "Phone number is too short")
+            .max(20, "Phone number is too long"),
     })
 
 export const profileDefaultValues: ProfileFormValues = {

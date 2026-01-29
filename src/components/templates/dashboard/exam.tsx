@@ -11,8 +11,6 @@ export default function Exam() {
     const token = session?.accessToken;
     const { data, isLoading, isFetching } = useDashboardGetAllExams(token);
 
-    console.log("exams data", data)
-
     return (
         <>
             <section className="flex flex-col gap-6 p-5">
@@ -27,7 +25,7 @@ export default function Exam() {
                             key={exam._id}
                             className='bg-blue-50 flex items-center justify-between p-4'
                         >
-                            <Link href={`/exams/${exam.title.split(" ")[0]}/questions`} className="flex justify-between w-full">
+                            <Link href={`/exams/${exam.title.split(" ")[0]}`} className="flex justify-between w-full">
                                 <div>
                                     <h3 className="text-lg text-blue-600 font-semibold">{exam.title}</h3>
                                     <p className="text-gray-500">{exam.numberOfQuestions} Questions</p>

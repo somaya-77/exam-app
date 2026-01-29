@@ -19,7 +19,7 @@ export default function AuthForm<T extends FieldValues>({ title, data, titleBtn,
             </div>}
 
             {/* inputs */}
-            <Fields data={data} path={path} titleLinkPage={titleLinkPage} form={form} icon={icon} titleBtn={titleBtn} handleSubmit={handleSubmit} title={title} email={email}/>
+            <Fields data={data} path={path} titleLinkPage={titleLinkPage} form={form} icon={icon} titleBtn={titleBtn} handleSubmit={handleSubmit} title={title} email={email} />
         </div>
     )
 }

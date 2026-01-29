@@ -1,5 +1,5 @@
-import { FocusedIcon, SmartIcon, TailoredIcon } from "../svg";
 import { DataProps, PlatformData } from "../types/types";
+import { FocusedIcon, SmartIcon, TailoredIcon } from "../svg";
 
 export const registerInputs = [
     { id: 1, label: "First Name", type: "text", name: "firstName", placeholder: "Ahmed" },
@@ -17,6 +17,12 @@ export const profileInputs = [
     { id: 3, label: "username", type: "text", name: "username", placeholder: "user123" },
     { id: 4, label: "Email", type: "text", name: "email", placeholder: "user@example.com" },
     { id: 5, label: "Phone", type: "phone", name: "phone", placeholder: "1012345678" },
+];
+
+export const changePasswordInputs = [
+    { id: 1, label: "Current Password", type: "password", name: "oldPassword" },
+    { id: 2, label: "New Password", type: "password", name: "password" },
+    { id: 3, label: "Confirm New Password", type: "password", name: "rePassword" },
 ];
 
 export const loginInputs = [
@@ -46,11 +52,11 @@ export const platformData: PlatformData[] = [
 
 export const data: DataProps[] = [
     { id: 1, title: "Diplomas", icon: "GraduationCap", path: "/" },
-    { id: 2, title: "Account Settings", icon: "UserRound", path: "/account" }
+    { id: 2, title: "Account Settings", icon: "UserRound", path: "/account/profile" }
 ];
 
 
 export const accountSettingsData: DataProps[] = [
-    { id: 1, title: "Profile", icon: "CircleUserRound", path: "/" },
-    { id: 2, title: "Change Password", icon: "Lock", path: "/account" }
+    { id: 1, title: "Profile", icon: "CircleUserRound", path: "/account/profile" },
+    { id: 2, title: "Change Password", icon: "Lock", path: "/account/change-password" }
 ];
